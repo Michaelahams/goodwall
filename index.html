@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodwall - My First Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Google Logo Styling for "Goodwall" */
+        .google-logo {
+            font-family: 'Product Sans', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, 
+                #4285F4 0%,      /* Blue - G */
+                #EA4335 22%,     /* Red - o */
+                #FBBC05 44%,     /* Yellow - o */
+                #4285F4 66%,     /* Blue - d */
+                #34A853 78%,     /* Green - w */
+                #EA4335 100%);   /* Red - all */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism Effect */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        /* Card Flip Animation */
+        @keyframes cardFlip {
+            0% {
+                transform: rotateY(0deg) rotateX(0deg);
+            }
+            50% {
+                transform: rotateY(90deg) rotateX(5deg);
+            }
+            100% {
+                transform: rotateY(0deg) rotateX(0deg);
+            }
+        }
+
+        .card-flip {
+            animation: cardFlip 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeInText {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-text {
+            animation: fadeInText 0.8s ease-out forwards;
+        }
+
+        /* Pulsating Glow on Button */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px 0 rgba(59, 130, 246, 0.5),
+                            0 0 40px 0 rgba(168, 85, 247, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px 0 rgba(59, 130, 246, 0.8),
+                            0 0 60px 0 rgba(168, 85, 247, 0.5);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        /* Smooth Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, 
+                #0f172a 0%,
+                #1e1b4b 25%,
+                #312e81 50%,
+                #1e1b4b 75%,
+                #0f172a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Button Gradient */
+        .gradient-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #a855f7 50%, #ec4899 100%);
+            background-size: 200% 200%;
+            transition: all 0.3s ease;
+        }
+
+        .gradient-button:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+        }
+
+        .gradient-button:active {
+            transform: translateY(0);
+        }
+
+        /* Smooth Transitions */
+        .transition-all {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Responsive Text */
+        @media (max-width: 768px) {
+            .google-logo {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        /* Text color per letter for Google effect */
+        .g-letter { color: #4285F4; }
+        .o1-letter { color: #EA4335; }
+        .o2-letter { color: #FBBC05; }
+        .d-letter { color: #4285F4; }
+        .w-letter { color: #34A853; }
+        .a-letter { color: #EA4335; }
+        .l-letter { color: #4285F4; }
+        .l2-letter { color: #EA4335; }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center overflow-hidden">
+    <!-- Animated Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500 opacity-10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-20 w-96 h-96 bg-purple-500 opacity-10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/4 w-80 h-80 bg-pink-500 opacity-5 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-2xl mx-auto px-4 py-8 slide-up">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <!-- Google-style Logo -->
+            <div class="google-logo mb-2 tracking-wider">
+                Goodwall
+            </div>
+            
+            <!-- Subtext -->
+            <p class="text-sm md:text-base text-gray-400 font-light tracking-wide">
+                My First Website in Goodwall
+            </p>
+        </div>
+
+        <!-- Facts Card -->
+        <div class="relative mb-8">
+            <div class="glassmorphism p-8 md:p-12 min-h-64 md:min-h-72 flex flex-col items-center justify-center relative card-container" id="factCard">
+                <!-- Decorative Corner Elements -->
+                <div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-blue-400 opacity-30 rounded-tl-lg"></div>
+                <div class="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-purple-400 opacity-30 rounded-br-lg"></div>
+
+                <!-- Fact Text -->
+                <p class="text-lg md:text-2xl font-light text-center text-gray-100 fade-in-text leading-relaxed transition-opacity duration-500" id="factText">
+                    Did you know? Loading awesome facts...
+                </p>
+
+                <!-- Fact Number Indicator -->
+                <div class="absolute bottom-4 right-6 text-xs text-gray-500">
+                    <span id="factNumber">1</span> / <span id="totalFacts">50</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Fact Button -->
+        <div class="flex flex-col gap-4 items-center">
+            <button 
+                id="nextFactBtn" 
+                class="gradient-button pulse-glow px-8 md:px-12 py-4 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 active:scale-95"
+                onclick="nextFact()">
+                ✨ Next Fact
+            </button>
+
+            <!-- Additional Info -->
+            <p class="text-xs text-gray-500 text-center mt-4">
+                Click the button or press <span class="font-mono text-blue-400">SPACE</span> to discover more facts
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Collection of interesting fun facts
+        const facts = [
+            "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that's still perfectly edible!",
+            "A group of flamingos is called a 'flamboyance' – and they're born with gray feathers, turning pink over time.",
+            "Octopuses have three hearts and blue blood. Two hearts pump blood to the gills, one to the rest of the body.",
+            "Bananas are berries, but strawberries aren't! Botanically speaking, berries grow from the ovary of a flower.",
+            "A day on Venus is longer than a year on Venus. It takes 243 days to rotate but only 225 days to orbit the sun.",
+            "Sloths only defecate once a week and lose up to 30% of their body weight when they do!",
+            "Clownfish can change sex if needed. If the dominant female dies, the dominant male changes into a female.",
+            "A group of crows is called a 'murder.' They hold 'funerals' for their dead and teach younger crows what to avoid.",
+            "Butterflies taste with their feet to decide whether the leaf they sit on is good to lay eggs on.",
+            "Wombats produce cube-shaped poop to mark their territory – it doesn't roll away!",
+            "Dolphins have names for each other and will respond to their own unique 'whistle signature.'",
+            "A cockroach can live for a week without its head before it starves to death.",
+            "Polar bears have black skin under their white fur – the fur is actually transparent!",
+            "Mantis shrimp can see 16 types of color receptors while humans can only see 3!",
+            "The Turkish Van cat is one of the few cat breeds that actually enjoys swimming.",
+            "Otters hold hands when they sleep to avoid drifting apart!",
+            "A group of porcupines is called a 'prickle' – and they actually can't shoot their quills.",
+            "Giraffes are silent animals – they rarely make any sounds at all.",
+            "The axolotl is a Mexican salamander that can regenerate its entire brain!",
+            "Tardigrades (water bears) can survive in space and extreme temperatures.",
+            "Parrotfish create sand. They eat coral and poop out sand – up to 90% of the sand on a beach can come from parrotfish!",
+            "Owls can rotate their heads up to 270 degrees because they have extra blood vessels and flexible joints.",
+            "Sharks have been around since before the dinosaurs – they appeared 450 million years ago!",
+            "A goldfish's memory lasts about 3 months, not 3 seconds as commonly believed.",
+            "Penguins propose to their mates with pebbles. If the female accepts, she adds it to her nest.",
+            "Whales sing different songs each year – like pop songs with updated lyrics!",
+            "The heart of a blue whale is so large that a human could swim through its arteries.",
+            "Seahorses are the only animals where the male gets pregnant and gives birth.",
+            "Hummingbirds can fly backwards, and their wings beat up to 80 times per second.",
+            "A cheetah's purr sounds almost identical to a house cat's, but it can't roar.",
+            "Snakes smell with their tongue – they collect scent particles and deliver them to their mouth.",
+            "Bees communicate by dancing to show other bees where flowers are located.",
+            "A mosquito has 47 teeth, while an aardvark has none!",
+            "Koalas have fingerprints nearly identical to humans and they use them to climb trees.",
+            "Pufferfish are toxic enough to kill 30 adult humans, yet they're considered a delicacy in Japan.",
+            "A group of hippos is called a 'bloat' – and they can open their mouths up to 150 degrees wide!",
+            "Kangaroos can't walk backwards – which is why they're on the Australian coat of arms symbolizing progress.",
+            "The fingerprints of koalas are so similar to humans that they've been mistaken at crime scenes!",
+            "A group of turkeys is called a 'rafter' – and they sleep in trees at night.",
+            "Peacocks aren't just beautiful – their feathers create a specific sound when they shake them as part of their dance.",
+            "Raccoons can remember solutions to problems for up to 3 years!",
+            "A camel's hump stores fat, not water – it can survive without food for long periods.",
+            "Ferrets are so devoted to their sleep that you can gently pick one up without waking it.",
+            "Porcupines are actually excellent swimmers and their quills help them float!",
+            "A group of jellyfish is called a 'smack' – and they've existed for over 500 million years!",
+            "Cats have over 230 bones, while humans only have 206.",
+            "Dogs can understand up to 250 words and gestures, and have a sense of time!",
+            "Butterflies can taste colors and have been around since the time of dinosaurs.",
+            "Axolotls can regrow lost limbs, including parts of their brain!",
+            "A sloth's lifespan is about 40 years in captivity, but we don't know their lifespan in the wild!"
+        ];
+
+        let currentFactIndex = 0;
+
+        function displayFact() {
+            const factCard = document.getElementById('factCard');
+            const factText = document.getElementById('factText');
+            
+            // Add flip animation
+            factCard.classList.add('card-flip');
+            
+            // Remove fade-in class and reflow to restart animation
+            factText.classList.remove('fade-in-text');
+            void factText.offsetWidth; // Trigger reflow
+            
+            setTimeout(() => {
+                factText.textContent = facts[currentFactIndex];
+                factText.classList.add('fade-in-text');
+                factCard.classList.remove('card-flip');
+                
+                // Update fact counter
+                document.getElementById('factNumber').textContent = currentFactIndex + 1;
+                document.getElementById('totalFacts').textContent = facts.length;
+            }, 300);
+        }
+
+        function nextFact() {
+            currentFactIndex = (currentFactIndex + 1) % facts.length;
+            displayFact();
+        }
+
+        // Keyboard shortcut - SPACE to next fact
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                nextFact();
+            }
+        });
+
+        // Initialize with first fact
+        window.addEventListener('load', () => {
+            document.getElementById('totalFacts').textContent = facts.length;
+            displayFact();
+        });
+
+        // Add smooth scrolling
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
